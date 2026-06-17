@@ -1,0 +1,33 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Product {
+  id          String   @id @default(uuid())
+
+  name        String
+  sku         String?  @unique
+  category    String
+  price       Float
+
+  material    String?
+  description String?
+
+  image       String?
+  imageHover  String?
+
+  images      String[]
+
+  rating      Float?
+
+  isNew       Boolean  @default(false)
+
+  sizes       String[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
